@@ -1,16 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "nav2py_pas_crowdnav_controller"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = "==3.8.*"
+requires-python = "==3.10.*"
 dependencies = [
     "pyyaml",
-    "torch",
-    "torchvision",
+    "torch==2.10.0",
+    "torchvision==0.25.0",
     "numpy==1.23.*",
     "matplotlib",
     "scipy",
     "Cython",
-    "gym"
+    "gym==0.15.7"
 ]
+
+[tool.setuptools.packages.find]
+where = ["nav2py_pas_crowdnav_controller"]
+include = ["nav2py_pas_crowdnav_controller*", "PaS_CrowdNav*"]
